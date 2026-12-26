@@ -1,0 +1,445 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap');
+
+
+/* ========================================
+ *   ROOT & GLOBAL STYLES
+ * ======================================== */
+
+:root {
+    --bg: #100d10;
+    --panel: #1b151a;
+    --ink: #f4eee9;
+    --muted: #a99ba2;
+    --red: #e52b42;
+    --acid: #d5f34b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Space Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: crosshair;
+}
+
+
+/* ========================================
+ *   TEXTURE
+ * ======================================== */
+
+.grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+    opacity: .07;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+}
+
+
+/* ========================================
+ *   HEADER & FOOTER
+ * ======================================== */
+
+.site-header,
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 5vw;
+    border-bottom: 1px solid #44313b;
+    font-size: 10px;
+    letter-spacing: .12em;
+}
+
+.wordmark {
+    font: 900 25px 'Barlow Condensed';
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: .05em;
+}
+
+.wordmark span {
+    color: var(--red);
+}
+
+.header-note,
+footer {
+    color: var(--muted);
+}
+
+footer {
+    border-top: 1px solid #44313b;
+    border-bottom: 0;
+    margin-top: 30px;
+}
+
+
+/* ========================================
+ *   MAIN LAYOUT
+ * ======================================== */
+
+main {
+    width: min(1180px, 90vw);
+    margin: auto;
+}
+
+
+/* ========================================
+ *   INTRODUCTION
+ * ======================================== */
+
+.intro {
+    padding: 10px 0 5px;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: .18em;
+    color: var(--red);
+}
+
+h1,
+h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    margin: 0;
+}
+
+h1 {
+    font-size: clamp(76px, 13vw, 160px);
+    line-height: .78;
+    letter-spacing: -.045em;
+}
+
+h1 em {
+    font-style: normal;
+    color: var(--red);
+    -webkit-text-stroke: 1px var(--red);
+}
+
+h2 em {
+    color: var(--red);
+    -webkit-text-stroke: 1px var(--red);
+}
+
+.intro-copy {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 3px;
+    margin-bottom: 0px;
+}
+
+
+/* ========================================
+ *   PROFILE GRID
+ * ======================================== */
+
+.profiles {
+    margin-top: 2px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.profile-card {
+    color: inherit;
+    text-decoration: none;
+    min-width: 0;
+}
+
+.portrait {
+    height: clamp(190px, 27vw, 330px);
+    position: relative;
+    overflow: hidden;
+    background: #291d25;
+    border: 1px solid #503641;
+}
+
+.portrait:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, transparent 35%, rgba(10, 5, 9, .78));
+    mix-blend-mode: multiply;
+}
+
+.portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.22) brightness(.78);
+    transition: transform .5s, filter .5s;
+}
+
+.profile-card:hover img {
+    transform: scale(1.08) rotate(-1deg);
+    filter: grayscale(.45) contrast(1.25) sepia(.25);
+}
+
+.number,
+.view {
+    position: absolute;
+    z-index: 1;
+    font-size: 10px;
+    letter-spacing: .1em;
+}
+
+.number {
+    top: 13px;
+    left: 13px;
+    color: var(--acid);
+}
+
+.view {
+    bottom: 14px;
+    right: 12px;
+    color: white;
+}
+
+.profile-name {
+    padding: 15px 2px 24px;
+    border-bottom: 1px solid #44313b;
+}
+
+.profile-name h2 {
+    font-size: clamp(21px, 2.5vw, 31px);
+    line-height: 1.05;
+    overflow-wrap: anywhere;
+}
+
+.profile-name span {
+    display: block;
+    color: var(--red);
+    font-size: 9px;
+    letter-spacing: .14em;
+    margin-top: 8px;
+}
+
+
+/* ========================================
+ *   SOUND PANEL
+ * ======================================== */
+
+.sound-panel {
+    margin: 85px 0 65px;
+    padding: 27px;
+    border: 1px solid #553440;
+    background: linear-gradient(120deg, #21151d, #151015);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.sound-panel h2 {
+    font-size: 38px;
+}
+
+.sound-copy {
+    font-size: 11px;
+    color: var(--muted);
+    max-width: 500px;
+}
+
+.sound-controls {
+    display: grid;
+    gap: 13px;
+    min-width: 210px;
+    font-size: 9px;
+    letter-spacing: .1em;
+    color: var(--muted);
+}
+
+button {
+    font: 700 11px 'Space Mono';
+    letter-spacing: .12em;
+}
+
+.sound-button {
+    background: var(--red);
+    color: white;
+    border: 0;
+    padding: 15px 20px;
+    cursor: pointer;
+}
+
+.sound-button:hover {
+    background: var(--acid);
+    color: #171016;
+}
+
+input {
+    accent-color: var(--red);
+    width: 100%;
+    display: block;
+    margin-top: 8px;
+}
+
+#audio-status {
+color: var(--acid);
+}
+
+
+/* ========================================
+ *   PROFILE PAGE
+ * ======================================== */
+
+.profile-page {
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 70px 0;
+}
+
+.back {
+    color: var(--acid);
+    text-decoration: none;
+    font-size: 11px;
+    margin-bottom: 55px;
+}
+
+.profile-page h1 {
+    font-size: clamp(58px, 11vw, 125px);
+    overflow-wrap: anywhere;
+}
+
+.building {
+    font-size: 12px;
+    color: var(--muted);
+    border-left: 3px solid var(--red);
+    padding: 12px 18px;
+    margin-top: 35px;
+}
+
+.profile-tag {
+    font-size: 10px;
+    color: var(--red);
+    letter-spacing: .2em;
+    margin-bottom: 18px;
+}
+
+
+/* ========================================
+ *   BLOOD EFFECT
+ * ======================================== */
+
+.blood {
+    position: fixed;
+    pointer-events: none;
+    z-index: 20;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 35% 30%,
+        #ff5967 0 8%,
+        #b20e2c 28%,
+        #590817 72%,
+        transparent 74%
+    );
+    mix-blend-mode: screen;
+    animation: smear 1.6s ease-out forwards;
+}
+
+.blood.trail {
+    border-radius: 55% 45% 65% 35%;
+    animation: trailfade 2.4s ease-out forwards;
+}
+
+.blood.splash {
+    box-shadow: 0 0 8px #9d0928;
+}
+
+
+/* ========================================
+ *   ANIMATIONS
+ * ======================================== */
+
+@keyframes trailfade {
+    to {
+        opacity: 0;
+        transform: scale(.08) rotate(40deg);
+    }
+}
+
+@keyframes smear {
+    to {
+        opacity: 0;
+        transform: scale(.05) rotate(130deg);
+    }
+}
+
+
+/* ========================================
+ *   RESPONSIVE DESIGN
+ * ======================================== */
+
+@media (max-width: 800px) {
+    .profiles {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sound-panel {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .portrait {
+        height: clamp(210px, 55vw, 360px);
+    }
+}
+
+@media (max-width: 430px) {
+    .site-header,
+    footer {
+        padding: 18px 5vw;
+    }
+
+    .header-note {
+        font-size: 8px;
+    }
+
+    .intro {
+        padding-top: 65px;
+    }
+
+    .profiles {
+        gap: 10px;
+    }
+
+    .profile-name h2 {
+        font-size: 23px;
+    }
+
+    .portrait {
+        height: 220px;
+    }
+}
+
+
+/* ========================================
+ *   ACCESSIBILITY
+ * ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *:before,
+    *:after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
