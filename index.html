@@ -16,7 +16,7 @@
 
         <header class="site-header">
             <a class="wordmark" href="index.html">ZKKV<span>_</span></a>
-            <span class="header-note">A</span>
+            <span class="header-note">&#134;</span>
         </header>
 
         <main>
@@ -38,76 +38,42 @@
                 <p class="intro-copy">Our stars!&starf;</p>
             </section>
 
-            <section class="profiles" aria-label="Profiles">
-                <a class="profile-card" href="profiles/zykrav.html">
-                    <div class="portrait">
-                        <img src="https://images.unsplash.com/photo-1516934024742-b461fba47600?auto=format&fit=crop&w=900&q=85" alt="Dark portrait of a raven" loading="lazy">
-                        <!-- <span class="number">01</span> -->
-                        <span class="view">VIEW PROFILE ↗</span>
-                    </div>
-
-                    <div class="profile-name">
-                        <h2>Zykrav</h2>
-                        <span>LEAD COMPOSER</span>
-                    </div>
-                </a>
-
-                <a class="profile-card" href="profiles/k4rmas-reveng3.html">
-                    <div class="portrait">
-                        <img src="profiles/KR.jpg" alt="Cat portrait" loading="lazy">
-                        <span class="view">VIEW PROFILE ↗</span>
-                    </div>
-
-                    <div class="profile-name">
-                        <h2>K4RMAS R3VENG3</h2>
-                        <span>THE LEAD</span>
-                    </div>
-                </a>
-
-                <a class="profile-card" href="profiles/vinay.html">
-                    <div class="portrait">
-                        <img src="profiles/v.jpg" alt="Fox portrait" loading="lazy">
-                        <span class="view">VIEW PROFILE ↗</span>
-                    </div>
-
-                    <div class="profile-name">
-                        <h2>Vinay</h2>
-                        <span>WEB MANAGER</span>
-                    </div>
-                </a>
-
-                <a class="profile-card" href="profiles/keyok.html">
-                    <div class="portrait">
-                        <img src="profiles/KO.jpg" alt="Lion portrait" loading="lazy">
-                        <span class="view">VIEW PROFILE ↗</span>
-                    </div>
-
-                    <div class="profile-name">
-                        <h2>Keyok</h2>
-                        <span>WILDCARD</span>
-                    </div>
-                </a>
+            <section class="profile" id="profile" aria-label="Profile">
+                <!-- profiles are displayed here -->
             </section>
 
             <section class="works" id="works" aria-labelledby="works-title" hidden>
                 <p class="eyebrow">[ SELECTED PROJECTS ]</p>
-                <h2 id="works-title">OUR WORKS.</h2>
+                <h2 id="works-title"><em>OUR WORKS:</em></h2>
 
                 <div class="works-container" id="works-container">
                     <!-- Project cards will be inserted here by JavaScript. -->
                 </div>
-                <blockquote class="reddit-embed-bq" style="height:316px" data-embed-locale="en-EN" data-embed-style="subreddit-first" data-embed-theme="dark" data-embed-height="152">
-                    <a href="https://www.reddit.com/r/ZKKV/comments/1ytds6a/our_present_works_well_keep_updating_tho_wink/">Our Present Works, we'll keep updating tho :wink:</a><br> by
-                    <a href="https://www.reddit.com/user/Lucky1Kodi/">u/Lucky1Kodi</a> in
-                    <a href="https://www.reddit.com/r/ZKKV/">ZKKV</a>
-                    </blockquote><script async="" src="https://embed.reddit.com/widgets.js" charset="UTF-8"></script>
+               <div class="reddit-embed-container">
+                    <blockquote
+                        class="reddit-embed-bq"
+                        data-embed-locale="en-EN"
+                        data-embed-style="subreddit-first"
+                        data-embed-theme="dark"
+                        data-embed-height="316">
+                        <a href="https://www.reddit.com/r/ZKKV/comments/1ytds6a/our_present_works_well_keep_updating_tho_wink/">
+                            Our Present Works, we'll keep updating tho :wink:
+                        </a>
+                        <br> by
+                        <a href="https://www.reddit.com/user/Lucky1Kodi/">u/Lucky1Kodi</a>
+                        in
+                        <a href="https://www.reddit.com/r/ZKKV/">ZKKV</a>
+                    </blockquote>
+                </div>
+
+<script async src="https://embed.reddit.com/widgets.js" charset="UTF-8"></script>
                  <a class="feedback-link" id="feedback-link" href="https://www.youtube.com/@ZKKV-UwU" target="_blank" rel="noopener noreferrer">
                     ALL OF OUR WORKS ↗
                 </a>
             </section>
             <section class="feedback" id="feedback" aria-labelledby="feedback-title" hidden>
                 <p class="eyebrow">[ FROM THE COMMUNITY ]</p>
-                <h2 id="feedback-title">WHAT PEOPLE SAY.</h2>
+                <h2 id="feedback-title"><em>WHAT PEOPLE SAY:</em></h2>
 
                 <div class="feedback-container" id="feedback-container">
                     <!-- Selected feedback comments will be inserted here by JavaScript. -->
@@ -119,7 +85,7 @@
 
             <section class="socials" id="socials" aria-labelledby="socials-title">
                 <p class="eyebrow">[ OUTSIDE THIS SPACE ]</p>
-                <h2 id="socials-title">FIND US ELSEWHERE.</h2>
+                <h2 id="socials-title"><em>FIND US ELSEWHERE:</em></h2>
 
                 <div class="social-links">
                     <a href="https://www.youtube.com/@ZKKV-UwU" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
@@ -132,11 +98,12 @@
         <footer>
             <!-- <span>U/GRND © 2026</span> -->
             <span>ZKKV © 2026</span>
-            <span>B</span>
+            <span>Bottom Text</span>
         </footer>
 
         <script src="js/effects.js"></script>
-        <!--- <script src="js/audio.js"></script> --->
+        <!-- <script src="js/audio.js"></script> -->
         <script src="https://www.youtube.com/iframe_api"></script>
+        <!-- <script src="profiles/profile.js"></script> -->
     </body>
 </html>

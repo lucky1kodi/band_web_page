@@ -77,6 +77,7 @@ footer {
 .header-note,
 footer {
     color: var(--muted);
+    font-size: 28px;
 }
 
 footer {
@@ -146,7 +147,7 @@ h2 em {
  *   PROFILE GRID
  * ======================================== */
 
-.profiles {
+.profile {
     margin-top: 2px;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -334,6 +335,30 @@ color: var(--acid);
 
 
 /* ========================================
+ *   REDDIT EMBEDS
+ * ======================================== */
+
+.reddit-embed-container {
+    width: 100%;
+    max-width: 100%;
+    margin: 2rem 0;
+}
+
+.reddit-embed-bq {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    border: none !important;
+}
+
+.reddit-embed-container iframe {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    border: none !important;
+}
+
+/* ========================================
  *   BLOOD EFFECT
  * ======================================== */
 
@@ -408,7 +433,7 @@ color: var(--acid);
     }
 
     .header-note {
-        font-size: 8px;
+        font-size: 28px;
     }
 
     .intro {

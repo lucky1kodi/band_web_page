@@ -22,6 +22,7 @@
   }, {passive:true});
   unhide();
   loadComments();
+  loadProfiles();
 })();
 
 function unhide(){
@@ -117,4 +118,84 @@ function renderComments(comments, parentElement) {
 
     parentElement.appendChild(commentDiv);
   });
+}
+async function loadProfiles() {
+  const scriptURL = document.currentScript.src;
+  const DATA_URL = new URL(
+    'https://gist.githubusercontent.com/lucky1kodi/ebdde1f6f2381731f1c34a959d885c46/raw/band-profile.json',
+    scriptURL
+  );
+
+  const profile = document.getElementById('profile');
+  const baseDirectoryUrl = new URL('./', window.location.href).href;
+  console.log(baseDirectoryUrl);
+
+
+  try {
+    const response = await fetch(DATA_URL);
+
+    if (!response.ok) {
+      throw new Error(`HTTP error: ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    if (!Array.isArray(data.profiles)) {
+      throw new Error('Invalid band-profile.json structure');
+    }
+
+    profile.replaceChildren();
+
+    for (const member of data.profiles) {
+
+      const card = document.createElement('a');
+      card.className = 'profile-card';
+      card.href = `${baseDirectoryUrl}/profile/profile.html?id=${member.id}`; //use `` when inserting variable and '' when inserting just text
+
+      const portrait = document.createElement('div');
+      portrait.className = 'portrait';
+
+      const image = document.createElement('img');
+      image.src = member.portrait;
+      image.alt = member.alt;
+      image.loading = 'lazy';
+
+      const view = document.createElement('span');
+      view.className = 'view';
+      view.textContent = 'VIEW PROFILE ↗';
+
+      portrait.append(image, view);
+
+      const profileName = document.createElement('div');
+      profileName.className = 'profile-name';
+
+      const heading = document.createElement('h2');
+      heading.textContent = member.name;
+
+      const role = document.createElement('span');
+      role.textContent = member.role;
+
+      profileName.append(heading, role);
+      card.append(portrait, profileName);
+      portrait.append(image,view);
+
+      profile.appendChild(card);
+    }
+
+    /*
+    <a class="profile-card" href="profiles/vinay.html">//card
+    <div class="portrait">
+    <img src="profiles/v.jpg" alt="Fox portrait" loading="lazy">
+    <span class="view">VIEW PROFILE ↗</span>
+    </div>
+    <div class="profile-name">
+    <h2>Vinay</h2>
+    <span>WEB MANAGER</span>
+    </div>
+    </a>
+    */
+  } catch (error) {
+    console.error('Failed to load profiles:', error);
+    profile.textContent = 'Failed to load profiles.';
+  }
 }

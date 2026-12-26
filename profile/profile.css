@@ -1,0 +1,21 @@
+
+.profile-page {
+    padding: 4rem 0;
+}
+
+.profile-page .back {
+    display: inline-block;
+    margin-bottom: 3rem;
+}
+
+.profile-page .profile-tag {
+    margin-bottom: 1rem;
+}
+
+.profile-page h1 {
+    margin-bottom: 1.5rem;
+}
+
+.profile-page .building {
+    opacity: 0.65;
+}
